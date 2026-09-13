@@ -50,15 +50,15 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'jade',
-  themeConfig: THEMES[0],
+  theme: 'sakura',
+  themeConfig: THEMES[1],
   setTheme: () => {},
 });
 
 export function SiteThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeKey>('jade');
+  const [theme, setThemeState] = useState<ThemeKey>('sakura');
 
-  const themeConfig = THEMES.find((t) => t.id === theme) || THEMES[0];
+  const themeConfig = THEMES.find((t) => t.id === theme) || THEMES[1];
 
   const setTheme = (newTheme: ThemeKey) => {
     setThemeState(newTheme);
@@ -69,7 +69,7 @@ export function SiteThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const applyThemeVars = (themeKey: ThemeKey) => {
-    const config = THEMES.find((t) => t.id === themeKey) || THEMES[0];
+    const config = THEMES.find((t) => t.id === themeKey) || THEMES[1];
     const root = document.documentElement;
     root.setAttribute('data-theme', config.id);
     root.style.setProperty('--theme-filter', config.filter);
@@ -85,7 +85,7 @@ export function SiteThemeProvider({ children }: { children: React.ReactNode }) {
         return;
       }
     } catch {}
-    applyThemeVars('jade');
+    applyThemeVars('sakura');
   }, []);
 
   return (

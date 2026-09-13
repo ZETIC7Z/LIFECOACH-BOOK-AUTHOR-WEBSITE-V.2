@@ -88,8 +88,21 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Copy protection: page copy cannot be highlighted, dragged or copied (matching 4005) */
   html {
     scroll-behavior: smooth;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea, select, [contenteditable='true'] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  img, svg {
+    -webkit-user-drag: none;
+    user-select: none;
   }
 }
 

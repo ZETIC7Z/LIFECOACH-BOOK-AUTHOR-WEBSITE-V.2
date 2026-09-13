@@ -4,6 +4,8 @@ import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/goo
 import { Analytics } from '@vercel/analytics/next';
 import { SiteThemeProvider } from "@/lib/theme-context";
 import CursorLeaves from "@/components/CursorLeaves";
+import Fireflies from "@/components/Fireflies";
+import AntiCopy from "@/components/AntiCopy";
 import './globals.css';
 
 const instrumentSans = Instrument_Sans({ 
@@ -38,10 +40,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="jade">
+    <html lang="en" data-theme="sakura">
       <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased bg-black text-white`}>
         <SiteThemeProvider>
+          <AntiCopy />
           <CursorLeaves />
+          <Fireflies count={18} />
           {children}
         </SiteThemeProvider>
         <Analytics />
