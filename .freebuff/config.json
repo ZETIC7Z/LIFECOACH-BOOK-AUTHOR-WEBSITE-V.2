@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "project": "Dr. Frances Gaik - Alternative Modern Book Site",
+  "port": 3005,
+  "tools": [
+    {
+      "name": "chrome-devtools",
+      "purpose": "Inspect elements, network requests, console errors, and emulate mobile viewports"
+    }
+  ],
+  "skills": [
+    "responsive-cross-device-optimization",
+    "web-3d-animation-design",
+    "frontend-design",
+    "verification-before-completion"
+  ]
+}
