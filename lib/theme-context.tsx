@@ -1,95 +1,125 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { NEXUS_THEMES, NexusTheme } from './nexus-themes';
 
-export type ThemeKey = 'jade' | 'sakura' | 'gold' | 'dusk';
+export type ThemeKey =
+  | 'pink'
+  | 'teal'
+  | 'blue'
+  | 'green'
+  | 'red'
+  | 'autumn'
+  | 'frost'
+  | 'forest'
+  | 'mocha'
+  | 'grape'
+  | 'noir'
+  | 'ember'
+  | 'acid'
+  | 'spark'
+  | 'cobalt'
+  | 'classic'
+  | 'popsicle'
+  | 'spiderman'
+  | 'hulk'
+  | 'wolverine'
+  | 'christmas'
+  | 'gray'
+  // Legacy aliases
+  | 'sakura'
+  | 'jade'
+  | 'gold'
+  | 'dusk';
 
-export interface ThemeOption {
-  id: ThemeKey;
-  name: string;
+export interface ThemeOption extends NexusTheme {
   dotColor: string;
-  filter: string;
-  accent: string;
 }
 
-export const THEMES: ThemeOption[] = [
-  {
-    id: 'jade',
-    name: 'Botanical Jade',
-    dotColor: '#10b981',
-    filter: 'hue-rotate(130deg) saturate(1.4) brightness(1.05)',
-    accent: '#10b981',
-  },
-  {
-    id: 'sakura',
-    name: 'Cherry Blossom',
-    dotColor: '#f472b6',
-    filter: 'hue-rotate(0deg) saturate(1.1)',
-    accent: '#f472b6',
-  },
-  {
-    id: 'gold',
-    name: 'Golden Amber',
-    dotColor: '#f59e0b',
-    filter: 'hue-rotate(60deg) saturate(1.4) brightness(1.1)',
-    accent: '#f59e0b',
-  },
-  {
-    id: 'dusk',
-    name: 'Obsidian Violet',
-    dotColor: '#a855f7',
-    filter: 'hue-rotate(270deg) saturate(1.4)',
-    accent: '#a855f7',
-  },
-];
+// Map legacy theme keys if previously saved in localStorage
+const LEGACY_MAP: Record<string, string> = {
+  sakura: 'pink',
+  jade: 'forest',
+  gold: 'spark',
+  dusk: 'grape',
+};
+
+export const THEMES: ThemeOption[] = NEXUS_THEMES.map((theme) => ({
+  ...theme,
+  dotColor: theme.primary,
+}));
 
 interface ThemeContextType {
-  theme: ThemeKey;
+  theme: string;
   themeConfig: ThemeOption;
-  setTheme: (theme: ThemeKey) => void;
+  setTheme: (theme: string) => void;
+  allThemes: ThemeOption[];
 }
 
+const DEFAULT_THEME = THEMES[0]; // Pink is index 0
+
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'sakura',
-  themeConfig: THEMES[1],
+  theme: 'pink',
+  themeConfig: DEFAULT_THEME,
   setTheme: () => {},
+  allThemes: THEMES,
 });
 
 export function SiteThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeKey>('sakura');
+  const [theme, setThemeState] = useState<string>('pink');
 
-  const themeConfig = THEMES.find((t) => t.id === theme) || THEMES[1];
+  const themeConfig =
+    THEMES.find((t) => t.id === theme) ||
+    THEMES.find((t) => t.id === LEGACY_MAP[theme]) ||
+    DEFAULT_THEME;
 
-  const setTheme = (newTheme: ThemeKey) => {
-    setThemeState(newTheme);
-    try {
-      localStorage.setItem('site-theme-pref', newTheme);
-    } catch {}
-    applyThemeVars(newTheme);
-  };
-
-  const applyThemeVars = (themeKey: ThemeKey) => {
-    const config = THEMES.find((t) => t.id === themeKey) || THEMES[1];
+  const applyThemeVars = (themeKey: string) => {
+    const canonicalKey = LEGACY_MAP[themeKey] || themeKey;
+    const config = THEMES.find((t) => t.id === canonicalKey) || DEFAULT_THEME;
     const root = document.documentElement;
     root.setAttribute('data-theme', config.id);
     root.style.setProperty('--theme-filter', config.filter);
     root.style.setProperty('--theme-accent', config.accent);
+    root.style.setProperty('--theme-primary', config.primary);
+    root.style.setProperty('--theme-secondary', config.secondary);
+    root.style.setProperty('--firefly-glow', config.fireflyGlow);
+    root.style.setProperty('--theme-glow', `${config.primary}55`);
+    root.style.setProperty('--theme-border', `${config.primary}33`);
+  };
+
+  const setTheme = (newTheme: string) => {
+    const canonicalKey = LEGACY_MAP[newTheme] || newTheme;
+    setThemeState(canonicalKey);
+    try {
+      localStorage.setItem('site-theme-pref', canonicalKey);
+    } catch {}
+    applyThemeVars(canonicalKey);
   };
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('site-theme-pref') as ThemeKey;
-      if (saved && THEMES.some((t) => t.id === saved)) {
-        setThemeState(saved);
-        applyThemeVars(saved);
-        return;
+      const saved = localStorage.getItem('site-theme-pref');
+      if (saved) {
+        const canonical = LEGACY_MAP[saved] || saved;
+        if (THEMES.some((t) => t.id === canonical)) {
+          setThemeState(canonical);
+          applyThemeVars(canonical);
+          return;
+        }
       }
     } catch {}
-    applyThemeVars('sakura');
+    applyThemeVars('pink');
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, themeConfig, setTheme }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        themeConfig,
+        setTheme,
+        allThemes: THEMES,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );
