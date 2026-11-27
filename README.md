@@ -51,3 +51,15 @@ npm run dev -p 3005
 ```bash
 npm run build
 ```
+
+---
+
+## ⭐ Star History
+
+<a href="https://star-history.com/#ZETIC7Z/LIFECOACH-BOOK-AUTHOR-WEBSITE-V.2&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ZETIC7Z/LIFECOACH-BOOK-AUTHOR-WEBSITE-V.2&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ZETIC7Z/LIFECOACH-BOOK-AUTHOR-WEBSITE-V.2&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ZETIC7Z/LIFECOACH-BOOK-AUTHOR-WEBSITE-V.2&type=Date" />
+ </picture>
+</a>
